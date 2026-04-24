@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VisionsMetric – Tracking Tools for Content Creators</title>
+  <meta name="description" content="Simple, affordable tracking templates and digital tools for bloggers, niche site builders, and content creators. Stop guessing, start measuring." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0f172a;
+      --teal: #0ea5e9;
+      --teal-dark: #0284c7;
+      --slate: #475569;
+      --light: #f8fafc;
+      --white: #ffffff;
+      --accent: #22d3ee;
+    }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--white); color: var(--navy); }
+    a { color: inherit; text-decoration: none; }
+
+    /* NAV */
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 2rem; background: var(--navy); position: sticky; top: 0; z-index: 100;
+    }
+    .logo { font-size: 1.4rem; font-weight: 800; color: var(--white); letter-spacing: -0.5px; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { color: #cbd5e1; font-size: 0.95rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #1e3a5f 100%);
+      color: var(--white); text-align: center; padding: 6rem 2rem 5rem;
+    }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; line-height: 1.15; margin-bottom: 1.25rem; }
+    .hero h1 span { color: var(--accent); }
+    .hero p { font-size: 1.2rem; color: #93c5fd; max-width: 600px; margin: 0 auto 2rem; }
+    .btn {
+      display: inline-block; background: var(--teal); color: var(--white);
+      padding: 0.85rem 2rem; border-radius: 8px; font-weight: 700; font-size: 1rem;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn:hover { background: var(--teal-dark); transform: translateY(-2px); }
+    .btn-outline {
+      display: inline-block; border: 2px solid var(--accent); color: var(--accent);
+      padding: 0.75rem 1.75rem; border-radius: 8px; font-weight: 700;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { background: var(--accent); color: var(--navy); }
+
+    /* SECTION BASE */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-title { font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .section-sub { color: var(--slate); font-size: 1.05rem; margin-bottom: 3rem; }
+
+    /* WHAT WE OFFER */
+    .offer { background: var(--light); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+    .card {
+      background: var(--white); border-radius: 12px; padding: 2rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07); transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+    .card-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+    .card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .card p { color: var(--slate); font-size: 0.95rem; line-height: 1.6; }
+    .card .price { margin-top: 1rem; font-weight: 800; color: var(--teal-dark); font-size: 1.1rem; }
+
+    /* FREE RESOURCE */
+    .freebie {
+      background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
+      color: var(--white); text-align: center;
+    }
+    .freebie h2 { color: var(--white); margin-bottom: 0.5rem; }
+    .freebie p { color: #e0f7ff; max-width: 550px; margin: 0 auto 2rem; font-size: 1.05rem; }
+    .email-form { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+    .email-form input {
+      padding: 0.85rem 1.25rem; border-radius: 8px; border: none;
+      font-size: 1rem; width: 280px; outline: none;
+    }
+    .email-form button {
+      padding: 0.85rem 1.75rem; background: var(--navy); color: var(--white);
+      border: none; border-radius: 8px; font-weight: 700; font-size: 1rem;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .email-form button:hover { background: #1e293b; }
+
+    /* ABOUT */
+    .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+    @media (max-width: 700px) { .about-inner { grid-template-columns: 1fr; } }
+    .about-text h2 { margin-bottom: 1rem; }
+    .about-text p { color: var(--slate); line-height: 1.8; margin-bottom: 1rem; }
+    .about-badge {
+      display: inline-block; background: #ecfdf5; color: #065f46;
+      padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .stat { background: var(--light); border-radius: 10px; padding: 1.25rem; text-align: center; }
+    .stat .num { font-size: 2rem; font-weight: 900; color: var(--teal-dark); }
+    .stat .label { font-size: 0.85rem; color: var(--slate); margin-top: 0.25rem; }
+
+    /* FOOTER */
+    footer { background: var(--navy); color: #94a3b8; text-align: center; padding: 2.5rem 1rem; font-size: 0.9rem; }
+    footer a { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Visions<span>Metric</span></div>
+    <div class="nav-links">
+      <a href="#products">Templates</a>
+      <a href="#freebie">Free Download</a>
+      <a href="#about">About</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Stop Guessing.<br><span>Start Measuring.</span></h1>
+    <p>Simple tracking templates and digital tools for bloggers, niche site builders, and content creators ready to grow with data.</p>
+    <a href="#products" class="btn">Browse Templates &darr;</a>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="offer" id="products">
+    <div class="container">
+      <div class="section-title">Tracking Templates</div>
+      <p class="section-sub">Plug-and-play Google Sheets &amp; Notion templates. Buy once, use forever.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">📊</div>
+          <h3>Monthly Blog Traffic Tracker</h3>
+          <p>Track sessions, pageviews, top posts, and traffic sources month by month. Know exactly what's working.</p>
+          <div class="price">$7</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">📌</div>
+          <h3>Pinterest Pin Planner + Analytics Sheet</h3>
+          <p>Plan your pins, track repins, clicks, and impressions. Built for niche site owners driving traffic with Pinterest.</p>
+          <div class="price">$9</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">💰</div>
+          <h3>Niche Site Income Tracker</h3>
+          <p>Log affiliate earnings, ad revenue, and expenses across all your niche sites. One dashboard, full picture.</p>
+          <div class="price">$12</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🗓️</div>
+          <h3>30-Day Content Metrics Dashboard</h3>
+          <p>Launch a new site or content push? Track daily progress across posts published, traffic, and conversions.</p>
+          <div class="price">$15</div>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:2.5rem;">
+        <a href="https://gumroad.com" target="_blank" class="btn">View All Templates on Gumroad</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FREE RESOURCE -->
+  <section class="freebie" id="freebie">
+    <div class="container">
+      <h2 class="section-title">Free Download: Blog Launch Checklist</h2>
+      <p>Get the exact 25-step checklist used to launch a niche site from zero. Free, no fluff, instant download.</p>
+      <form class="email-form" onsubmit="return false;">
+        <input type="email" placeholder="Enter your email address" />
+        <button type="submit">Send Me the Checklist</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="about-inner">
+        <div class="about-text">
+          <span class="about-badge">Built by a real niche site builder</span>
+          <h2 class="section-title">Tools made by someone actually doing this</h2>
+          <p>VisionsMetric was built by Jeremy — someone who builds and grows niche sites from scratch, including <a href="https://origamipenguin.com" style="color:var(--teal-dark); font-weight:600;">OrigamiPenguin.com</a>.</p>
+          <p>Every template here is one I actually use. No bloated dashboards, no monthly fees. Just clean, simple spreadsheets that help you track what matters.</p>
+          <a href="#products" class="btn-outline">See the Templates</a>
+        </div>
+        <div class="stat-grid">
+          <div class="stat"><div class="num">4</div><div class="label">Templates Available</div></div>
+          <div class="stat"><div class="num">$0</div><div class="label">Monthly Fees Ever</div></div>
+          <div class="stat"><div class="num">100%</div><div class="label">Instant Download</div></div>
+          <div class="stat"><div class="num">1</div><div class="label">Live Case Study Site</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 VisionsMetric &mdash; <a href="https://origamipenguin.com">See our live case study: OrigamiPenguin.com</a></p>
+  </footer>
+
+</body>
+</html>
